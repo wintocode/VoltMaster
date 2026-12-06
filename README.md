@@ -17,14 +17,14 @@ Bitwig's **HW CV Instrument** handles pitch/gate outputs and audio return routin
 
 ## Download and install on macOS
 
-Download **Voltmaster-v0.1.0-macos-arm64.zip** from the [v0.1.0 testing release](https://github.com/wintocode/VoltMaster/releases/tag/v0.1.0), under **Assets**. The automatically generated “Source code” archives do not contain compiled plug-ins.
+Download **Voltmaster-v0.1.1-macos-arm64.zip** from the [v0.1.1 testing release](https://github.com/wintocode/VoltMaster/releases/tag/v0.1.1), under **Assets**. The automatically generated “Source code” archives do not contain compiled plug-ins.
 
 This download is for **Apple Silicon Macs (arm64)** and a native Apple Silicon host. It is not an Intel or universal build. The binaries target macOS 11 or later; testing has been on macOS 27.2.1 with Bitwig Studio 6.1.10. Other macOS and host versions have not yet been validated. This is an early testing release.
 
 ### Install both plug-ins
 
 1. Quit Bitwig before installing or replacing either plug-in.
-2. Double-click the downloaded ZIP to extract it. Open the extracted `Voltmaster-v0.1.0-macos-arm64` folder.
+2. Double-click the downloaded ZIP to extract it. Open the extracted `Voltmaster-v0.1.1-macos-arm64` folder.
 3. In Finder, choose **Go → Go to Folder…** and enter `~/Library/Audio/Plug-Ins/`. Create a folder named `CLAP` inside it if it does not already exist.
 4. Copy **VoltMaster Note FX.clap** and **VoltMaster Listener.clap** into `~/Library/Audio/Plug-Ins/CLAP/`. Copy each entire `.clap` bundle, not just its contents. Replace older copies of both together if prompted. Installing in your own Library does not normally require administrator privileges.
 5. Start Bitwig and let its plug-in scan finish. In the browser, look under vendor **wintoid** for **Voltmaster** and **Voltmaster Listener**. If they are missing or blocked, follow the approval steps below, then restart Bitwig and rescan the CLAP location if necessary.
@@ -117,7 +117,7 @@ cargo test -p voltmaster-core --release --locked --test pitch full_matrix -- --i
 
 The workspace contains the current pair, shared calibration/pitch analysis and UI code, and earlier routing/direct-CV prototypes retained for development history. Build the `note-fx` and `listener` targets for the current product.
 
-See [validation results and test setup](docs/validation/note-fx-listener.md) and the [current interface design](docs/superpowers/specs/2026-12-05-voltmaster-interface-and-calibration-report-design.md). The original project brief and older design documents record earlier decisions that were subsequently revised.
+See [validation results and test setup](docs/validation/note-fx-listener.md) and the [current interface design](docs/superpowers/specs/2026-12-05-voltmaster-interface-and-calibration-report-design.md). Older design documents record earlier decisions that were subsequently revised.
 
 This is an early implementation. Hardware testing has included an AJH VCO with an RME interface; the software fixture and simulated tests cover additional responses. These results do not establish compatibility or accuracy for every oscillator, interface or host.
 
@@ -127,6 +127,6 @@ Please use [GitHub Issues](https://github.com/wintocode/VoltMaster/issues) for q
 
 ## License
 
-Copyright © 2026 VoltMaster contributors. **MIT License**—you may use, modify and redistribute Voltmaster, including commercially, subject to the notice requirements in [LICENSE](LICENSE). The software is provided without warranty.
+Copyright © 2026 wintoid. **MIT License**—you may use, modify and redistribute Voltmaster, including commercially, subject to the notice requirements in [LICENSE](LICENSE). The software is provided without warranty.
 
 Third-party components retain their own compatible licenses. Required notices are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and included in packaged bundles alongside the MIT license and Rust library notices. [deny.toml](deny.toml) defines the dependency-license policy.
