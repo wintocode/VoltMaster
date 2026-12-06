@@ -1,0 +1,8 @@
+[workspace]
+members = ["crates/voltmaster-core", "crates/voltmaster-clap-ui", "crates/voltmaster-plugin", "crates/voltmaster-instrument", "crates/voltmaster-link", "crates/voltmaster-note-fx", "crates/voltmaster-listener"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"

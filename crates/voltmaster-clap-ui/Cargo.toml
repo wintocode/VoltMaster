@@ -1,0 +1,15 @@
+[package]
+name = "voltmaster-clap-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+clack-plugin = "=0.2.0"
+clack-extensions = { version = "=0.2.0", features = ["clack-plugin", "audio-ports", "audio-ports-config", "note-ports", "gui", "state", "raw-window-handle_06"] }
+egui = "=0.37.0"
+egui-baseview = "=0.9.0"
+baseview = "=0.4.2"
+objc2 = "=0.6.5"
+objc2-app-kit = { version = "=0.3.2", default-features = false, features = ["NSResponder", "NSView"] }
+objc2-foundation = { version = "=0.3.2", default-features = false, features = ["NSGeometry"] }

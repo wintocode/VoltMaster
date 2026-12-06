@@ -1,0 +1,17 @@
+[package]
+name = "voltmaster-listener"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+voltmaster-link = { path = "../voltmaster-link" }
+clack-plugin = "=0.2.0"
+clack-extensions = { version = "=0.2.0", features = ["clack-plugin", "audio-ports", "audio-ports-config", "note-ports", "state", "gui"] }
+
+[dev-dependencies]
+clack-host = { version = "=0.2.0", features = ["clack-plugin"] }
+clack-extensions = { version = "=0.2.0", features = ["clack-host"] }

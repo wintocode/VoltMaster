@@ -1,0 +1,15 @@
+[package]
+name = "voltmaster-link"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+clack-plugin = "=0.2.0"
+clack-extensions = { version = "=0.2.0", features = ["clack-plugin", "audio-ports", "audio-ports-config", "note-ports", "state", "gui"] }
+voltmaster-clap-ui = { path = "../voltmaster-clap-ui" }
+voltmaster-core = { path = "../voltmaster-core" }
+egui = "=0.37.0"
+egui-baseview = "=0.9.0"
+baseview = "=0.4.2"
+libc = "=0.2.191"
