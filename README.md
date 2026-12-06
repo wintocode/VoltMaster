@@ -15,6 +15,62 @@ Bitwig's **HW CV Instrument** handles pitch/gate outputs and audio return routin
 
 ![Voltmaster calibration interface](docs/validation/voltmaster-single-page-calibrated.png)
 
+## Download and install on macOS
+
+Download **Voltmaster-v0.1.0-macos-arm64.zip** from the [v0.1.0 testing release](https://github.com/wintocode/VoltMaster/releases/tag/v0.1.0), under **Assets**. The automatically generated “Source code” archives do not contain compiled plug-ins.
+
+This download is for **Apple Silicon Macs (arm64)** and a native Apple Silicon host. It is not an Intel or universal build. The binaries target macOS 11 or later; testing has been on macOS 27.2.1 with Bitwig Studio 6.1.10. Other macOS and host versions have not yet been validated. This is an early testing release.
+
+### Install both plug-ins
+
+1. Quit Bitwig before installing or replacing either plug-in.
+2. Double-click the downloaded ZIP to extract it. Open the extracted `Voltmaster-v0.1.0-macos-arm64` folder.
+3. In Finder, choose **Go → Go to Folder…** and enter `~/Library/Audio/Plug-Ins/`. Create a folder named `CLAP` inside it if it does not already exist.
+4. Copy **VoltMaster Note FX.clap** and **VoltMaster Listener.clap** into `~/Library/Audio/Plug-Ins/CLAP/`. Copy each entire `.clap` bundle, not just its contents. Replace older copies of both together if prompted. Installing in your own Library does not normally require administrator privileges.
+5. Start Bitwig and let its plug-in scan finish. In the browser, look under vendor **wintoid** for **Voltmaster** and **Voltmaster Listener**. If they are missing or blocked, follow the approval steps below, then restart Bitwig and rescan the CLAP location if necessary.
+
+The older bundle filenames preserve saved-project compatibility. These plug-ins are loaded by Bitwig; they are not standalone apps that you open by double-clicking.
+
+### Choosing to allow this non-notarised release
+
+**These bundles are ad-hoc signed, not Developer ID signed or notarised by Apple.** macOS may therefore block them after downloading. Ad-hoc signing checks bundle integrity; it does not establish a verified developer identity or mean Apple has checked the software.
+
+Only proceed if you have decided to trust this release. Obtain it from [this project's GitHub Releases page](https://github.com/wintocode/VoltMaster/releases). A SHA-256 checksum file is provided alongside the ZIP to check that your download matches the uploaded file; it is not an Apple security approval.
+
+First try Apple's approval route after Bitwig reports the blocked plug-in:
+
+1. Open **System Settings → Privacy & Security** and scroll to the **Security** section. On older macOS versions this is **System Preferences → Security & Privacy → General**.
+2. If macOS shows a blocked item corresponding to one of these Voltmaster bundles or its executable, choose **Open Anyway** and confirm your choice. Approve only the item you recognise. Repeat for the second plug-in if macOS asks separately.
+3. Restart Bitwig and let it scan again. The exact wording and availability of this approval depend on the macOS version and how the host scans plug-ins. See [Apple's explanation of opening software from an unidentified developer](https://support.apple.com/en-us/102445) and [its guidance for downloaded plug-ins](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
+
+If there is no usable approval button for these plug-in bundles, you can instead explicitly remove the download-quarantine flag from **just these two installed bundles**. Quit Bitwig, open **Terminal**, and paste these two lines:
+
+```sh
+xattr -dr com.apple.quarantine "$HOME/Library/Audio/Plug-Ins/CLAP/VoltMaster Note FX.clap"
+xattr -dr com.apple.quarantine "$HOME/Library/Audio/Plug-Ins/CLAP/VoltMaster Listener.clap"
+```
+
+This is a deliberate trust override for these downloaded files. It does not notarise them, scan them for malware or disable Gatekeeper globally. Do not run it on software you do not trust. No `sudo` is needed for the user-Library installation above. Managed Macs may have policies that prevent loading unapproved software.
+
+Restart Bitwig and rescan after running the commands. If Terminal says the file does not exist, check that both bundles are in the exact folder above; do not broaden the commands to your whole plug-in folder. If the quarantine attribute is already absent, that step is unnecessary. If the download's checksum or the bundle signature fails verification, download a fresh copy rather than assuming it is only a quarantine warning.
+
+### Verify the download or remove the plug-ins
+
+For an optional checksum check, keep the ZIP and `SHA256SUMS.txt` in the same folder, open Terminal in that folder, and run:
+
+```sh
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+To check the installed bundle signatures, run:
+
+```sh
+codesign --verify --strict "$HOME/Library/Audio/Plug-Ins/CLAP/VoltMaster Note FX.clap"
+codesign --verify --strict "$HOME/Library/Audio/Plug-Ins/CLAP/VoltMaster Listener.clap"
+```
+
+Successful signature verification prints no output. This verifies the ad-hoc signature, not notarisation or developer identity. To uninstall, quit Bitwig and move those two `.clap` bundles to the Trash. No system-wide security settings need changing.
+
 ## Use in Bitwig
 
 1. Add **Voltmaster → HW CV Instrument → Voltmaster Listener**, in that order, on one instrument track.
